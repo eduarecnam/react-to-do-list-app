@@ -3,7 +3,8 @@ import EditTaskForm from "./EditTaskForm";
 
 const TaskList = ({
     tasks,
-    showOnlyIncomplete
+    showOnlyIncomplete,
+    toggleTaskDone,
 }) => {
     return (  
         <ul>
@@ -21,6 +22,7 @@ const TaskList = ({
                 }}>
                 <TaskItem 
                     task={task}
+                    toggleTaskDone={toggleTaskDone}
                 />
             </li>
             ))}

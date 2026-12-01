@@ -37,6 +37,14 @@ function App() {
       .sort((a, b) => a.priority - b.priority);
     setTask(sortedTasks);
   }
+
+  const toggleTaskDone = (id) => {
+    const updatedTasks = tasks.map((task) => 
+      task.id === id ? { ...task, done: !task.done } : task
+    );
+    setTask(updatedTasks);
+  };
+
   return (
     <div
       style={{
@@ -55,6 +63,7 @@ function App() {
         <TaskList 
           tasks={tasks}
           showOnlyIncomplete={showOnlyIncomplete}
+          toggleTaskDone={toggleTaskDone}
         />
     </div>
   )
