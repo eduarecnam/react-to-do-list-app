@@ -45,6 +45,11 @@ function App() {
     setTask(updatedTasks);
   };
 
+  const deleteTask = (id) => {
+    const updatedTasks = tasks.filter((task) => task.id !== id);
+    setTask(updatedTasks);
+  };
+
   return (
     <div
       style={{
@@ -64,6 +69,7 @@ function App() {
           tasks={tasks}
           showOnlyIncomplete={showOnlyIncomplete}
           toggleTaskDone={toggleTaskDone}
+          removeTask={deleteTask}
         />
     </div>
   )
