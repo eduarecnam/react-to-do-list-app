@@ -45,8 +45,17 @@ function App() {
     setTask(updatedTasks);
   };
 
-  const deleteTask = (id) => {
+  const removeTask = (id) => {
     const updatedTasks = tasks.filter((task) => task.id !== id);
+    setTask(updatedTasks);
+  };
+
+  const updateTask = ({taskId, editText, editPriority}) => {
+    const updatedTasks = tasks.map((task) => 
+      task.id === taskId ?
+        {...task, text: editText, priority: editPriority} 
+        : task
+    );
     setTask(updatedTasks);
   };
 
@@ -69,7 +78,8 @@ function App() {
           tasks={tasks}
           showOnlyIncomplete={showOnlyIncomplete}
           toggleTaskDone={toggleTaskDone}
-          removeTask={deleteTask}
+          removeTask={removeTask}
+          updateTask={updateTask}
         />
     </div>
   )

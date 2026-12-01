@@ -1,6 +1,6 @@
 import { Trash, Pencil } from "lucide-react";
 
-const TaskItem = ({task, toggleTaskDone, removeTask }) => {
+const TaskItem = ({task, toggleTaskDone, removeTask, setEditingTaskId }) => {
     return (
         <>  
             <div style={{ display: "flex", alignItems: "center", flexGrow: 1}}>
@@ -37,6 +37,7 @@ const TaskItem = ({task, toggleTaskDone, removeTask }) => {
             </div>
             <div style ={{display: "flex", gap: "5px"}}>
                     <button
+                        onClick={() => setEditingTaskId(task.id)}
                         style={{
                             borderRadius: "50px",
                             backgroundColor: "#ffc107",

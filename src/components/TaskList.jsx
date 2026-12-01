@@ -1,12 +1,15 @@
 import TaskItem from "./TaskItem";
 import EditTaskForm from "./EditTaskForm";
+import { useState } from "react";
 
 const TaskList = ({
     tasks,
     showOnlyIncomplete,
     toggleTaskDone,
     removeTask,
+    updateTask,
 }) => {
+    const [editingTaskId, setEditingTaskId] = useState(null);
     return (  
         <ul>
             {tasks
@@ -21,11 +24,22 @@ const TaskList = ({
                     borderBottom: "1px solid #ccc",
                     gap: "10px",
                 }}>
-                <TaskItem 
-                    task={task}
-                    toggleTaskDone={toggleTaskDone}
-                    removeTask={removeTask}
-                />
+                    {editingTaskId === task.id ? (
+                        <EditTaskForm 
+                            task={task}
+                            setEditingTaskId={setEditingTaskId}
+                            updateTask={updateTask}
+                        />
+                    ) : (
+                        <TaskItem 
+                            task={task}
+                            toggleTaskDone={toggleTaskDone}
+                            removeTask={removeTask}
+                            setEditingTaskId={setEditingTaskId}
+                            
+
+                        />
+                    )}
             </li>
             ))}
     </ul>
