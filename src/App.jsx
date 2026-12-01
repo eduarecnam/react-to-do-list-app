@@ -26,6 +26,12 @@ function App() {
     ]);
   
   const [showOnlyIncomplete, setShowOnlyIncomplete] = useState(false);
+
+  const addTask = (newTask) => {
+    const updatedTasks = [...tasks, newTask];
+    setTask(updatedTasks);
+  }
+
   const sortTasks = () => {
     const sortedTasks = [...tasks]
       .sort((a, b) => a.priority - b.priority);
@@ -40,7 +46,7 @@ function App() {
         margin: "auto",
       }}>
         <h2 style={{ textAlign: "center" }}> To Do List </h2>
-        <TaskForm />
+        <TaskForm addTask={addTask} />
         <TaskConstrols
           showOnlyIncomplete={showOnlyIncomplete}
           setShowOnlyIncomplete={setShowOnlyIncomplete}
