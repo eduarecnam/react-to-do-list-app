@@ -2,40 +2,25 @@ import { useState } from 'react'
 import TaskForm from './components/TaskForm';
 import TaskConstrols from './components/TaskControls';
 import TaskList from './components/TaskList';
+import {
+  getStoredTasks,
+  updateLocalStorage
+} from './utils/localStorageUtils';
 function App() {
-  const [tasks, setTask] = useState(
-    [
-      {
-        id: 1,
-        text: "Buy groceries",
-        priority: 4,
-        done: false,
-      },
-      {
-        id: 2,
-        text: "Pick up dry cleaning",
-        priority: 2,
-        done: true,
-      },
-      {
-        id: 3,
-        text: "Pay electricity bill",
-        priority: 3,
-        done: false,
-      },
-    ]);
-  
+  const [tasks, setTask] = useState(getStoredTasks());
   const [showOnlyIncomplete, setShowOnlyIncomplete] = useState(false);
 
   const addTask = (newTask) => {
     const updatedTasks = [...tasks, newTask];
     setTask(updatedTasks);
+    updateLocalStorage(updatedTasks);
   }
 
   const sortTasks = () => {
     const sortedTasks = [...tasks]
       .sort((a, b) => a.priority - b.priority);
     setTask(sortedTasks);
+    updateLocalStorage(sortedTasks);
   }
 
   const toggleTaskDone = (id) => {
@@ -43,11 +28,13 @@ function App() {
       task.id === id ? { ...task, done: !task.done } : task
     );
     setTask(updatedTasks);
+    updateLocalStorage(updatedTasks);
   };
 
   const removeTask = (id) => {
     const updatedTasks = tasks.filter((task) => task.id !== id);
     setTask(updatedTasks);
+    updateLocalStorage(updatedTasks);
   };
 
   const updateTask = ({taskId, editText, editPriority}) => {
@@ -57,6 +44,7 @@ function App() {
         : task
     );
     setTask(updatedTasks);
+    updateLocalStorage(updatedTasks);
   };
 
   return (
