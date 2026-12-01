@@ -8,7 +8,7 @@ function App() {
       {
         id: 1,
         text: "Buy groceries",
-        priority: 1,
+        priority: 4,
         done: false,
       },
       {
@@ -24,7 +24,13 @@ function App() {
         done: false,
       },
     ]);
-
+  
+  const [showOnlyIncomplete, setShowOnlyIncomplete] = useState(false);
+  const sortTasks = () => {
+    const sortedTasks = [...tasks]
+      .sort((a, b) => a.priority - b.priority);
+    setTask(sortedTasks);
+  }
   return (
     <div
       style={{
@@ -35,8 +41,15 @@ function App() {
       }}>
         <h2 style={{ textAlign: "center" }}> To Do List </h2>
         <TaskForm />
-        <TaskConstrols />
-        <TaskList tasks={tasks}/>
+        <TaskConstrols
+          showOnlyIncomplete={showOnlyIncomplete}
+          setShowOnlyIncomplete={setShowOnlyIncomplete}
+          sortTasks={sortTasks}
+        />
+        <TaskList 
+          tasks={tasks}
+          showOnlyIncomplete={showOnlyIncomplete}
+        />
     </div>
   )
 }
