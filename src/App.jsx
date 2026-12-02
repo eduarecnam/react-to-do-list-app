@@ -1,50 +1,35 @@
-import { useState } from 'react'
+import { useReducer, useState } from 'react'
 import TaskForm from './components/TaskForm';
 import TaskConstrols from './components/TaskControls';
 import TaskList from './components/TaskList';
+import {taskReducer} from './reducers/taskReducer';
 import {
   getStoredTasks,
   updateLocalStorage
 } from './utils/localStorageUtils';
 function App() {
-  const [tasks, setTask] = useState(getStoredTasks());
+  const [tasks, dispatch] = useReducer(taskReducer, getStoredTasks());
   const [showOnlyIncomplete, setShowOnlyIncomplete] = useState(false);
 
   const addTask = (newTask) => {
-    const updatedTasks = [...tasks, newTask];
-    setTask(updatedTasks);
-    updateLocalStorage(updatedTasks);
+    dispatch({ type: "ADD", payload: newTask})
   }
 
   const sortTasks = () => {
-    const sortedTasks = [...tasks]
-      .sort((a, b) => a.priority - b.priority);
-    setTask(sortedTasks);
-    updateLocalStorage(sortedTasks);
+    dispatch({ type: "SORT" });
   }
 
   const toggleTaskDone = (id) => {
-    const updatedTasks = tasks.map((task) => 
-      task.id === id ? { ...task, done: !task.done } : task
-    );
-    setTask(updatedTasks);
-    updateLocalStorage(updatedTasks);
+    dispatch({ type: "TOGGLE_DONE", payload: id });
   };
 
   const removeTask = (id) => {
-    const updatedTasks = tasks.filter((task) => task.id !== id);
-    setTask(updatedTasks);
-    updateLocalStorage(updatedTasks);
+    dispatch({ type: "REMOVE", payload: id });
   };
 
   const updateTask = ({taskId, editText, editPriority}) => {
-    const updatedTasks = tasks.map((task) => 
-      task.id === taskId ?
-        {...task, text: editText, priority: editPriority} 
-        : task
+      dispatch({ type: "UPDATE", payload: { taskId, editText, editPriority } }
     );
-    setTask(updatedTasks);
-    updateLocalStorage(updatedTasks);
   };
 
   return (
